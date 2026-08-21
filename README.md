@@ -18,6 +18,10 @@ src/           재사용 가능한 전처리/모델링 코드
 requirements.txt  의존성 목록
 ```
 
+## 결과
+
+최종 모델과 성능, SHAP 해석, 한계점은 [RESULTS.md](RESULTS.md)에 정리했습니다.
+
 ## 환경 설정
 
 ```bash
@@ -30,7 +34,7 @@ venv/Scripts/python.exe -m pip install -r requirements.txt
 - [x] EDA
 - [x] 전처리 / 클래스 불균형 처리
 - [x] 모델링 (Logistic Regression / Random Forest / XGBoost 비교, 임계값 튜닝, SHAP 해석)
-- [ ] 평가 및 결과 정리
+- [x] 평가 및 결과 정리 ([RESULTS.md](RESULTS.md))
 - [ ] Spotfire로 결과 시각화
 - [ ] 더미 데이터 추론 데모 (+ LLM 리포트 생성)
 - [ ] LLM 위키
