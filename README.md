@@ -26,7 +26,7 @@ venv/Scripts/python.exe -m pip install -r requirements.txt
 ## 진행 상황
 
 - [x] 프로젝트 환경 세팅
-- [ ] EDA
-- [ ] 전처리 / 클래스 불균형 처리
+- [x] EDA
+- [x] 전처리 / 클래스 불균형 처리
 - [ ] 모델링
 - [ ] 평가 및 결과 정리
