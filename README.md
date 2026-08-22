@@ -37,4 +37,3 @@ venv/Scripts/python.exe -m pip install -r requirements.txt
 - [x] 평가 및 결과 정리 ([RESULTS.md](RESULTS.md))
 - [x] Spotfire로 결과 시각화 (`spotfire/secom_analysis.dxp`)
 - [x] 더미 데이터 추론 데모 (+ LLM 리포트 생성 구조) — [`notebooks/05_inference_demo.ipynb`](notebooks/05_inference_demo.ipynb)
-- [ ] LLM 위키
