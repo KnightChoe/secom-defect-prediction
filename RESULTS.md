@@ -39,6 +39,22 @@ UCI SECOM 데이터셋의 반도체 공정 센서 측정값(590개)으로 최종
 
 (데이터셋 특성상 센서명이 익명화된 숫자 컬럼이라 실제 물리적 의미는 알 수 없음. 실제 공정이라면 이 상위 센서들을 엔지니어와 함께 검토해 원인 분석에 활용할 수 있음.)
 
+## Spotfire 시각화
+
+**판정 결과 분포**: 테스트셋 314개 예측 결과를 TP/TN/FP/FN으로 분류. 초록(TP)·회색(TN)이 "맞춘 것", 빨강(FN)이 "가장 나쁜 결과(불량을 놓침)".
+
+![판정 결과 분포](spotfire/screenshots/prediction_results.png)
+
+**SHAP 중요도 상위 15개 센서**: Sensor 59가 압도적으로 중요, 그다음 Sensor 95·213이 비슷한 수준으로 뒤를 이음.
+
+![SHAP 중요도](spotfire/screenshots/shap_importance.png)
+
+**Sensor 59 값 vs 예측 확률**: 회색(TN) 덩어리 안에 빨간 점(FN)이 섞여 있는 것을 볼 수 있다 — 이 놓친 불량들은 Sensor 59 값과 예측 확률이 정상 샘플과 비슷해서, 이 센서 하나만으로는 구분이 어려웠던 경우다. (참고: 모델의 판정 임계값은 0.227로, 이 값 이상이면 불량으로 판정)
+
+![Sensor 59 vs 예측확률](spotfire/screenshots/sensor_vs_probability.png)
+
+원본 대시보드: [`spotfire/secom_analysis.dxp`](spotfire/secom_analysis.dxp) (TIBCO Spotfire 필요)
+
 ## 한계 및 향후 개선 방향
 
 - **근본적 어려움**: 실제 불량 샘플이 83개(train 기준)뿐이라 SMOTE로 늘려도 정보량 자체가 부족함. SECOM은 학계에서도 "어려운 불균형 데이터셋"으로 알려져 있음.
@@ -47,5 +63,6 @@ UCI SECOM 데이터셋의 반도체 공정 센서 측정값(590개)으로 최종
 
 ## 산출물
 
-- 노트북: [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb), [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb), [`notebooks/03_modeling.ipynb`](notebooks/03_modeling.ipynb)
+- 노트북: [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb), [`notebooks/02_preprocessing.ipynb`](notebooks/02_preprocessing.ipynb), [`notebooks/03_modeling.ipynb`](notebooks/03_modeling.ipynb), [`notebooks/04_spotfire_export.ipynb`](notebooks/04_spotfire_export.ipynb), [`notebooks/05_inference_demo.ipynb`](notebooks/05_inference_demo.ipynb)
 - 저장된 모델/전처리 도구: `models/`
+- Spotfire 대시보드 + 시각화 데이터: `spotfire/`
