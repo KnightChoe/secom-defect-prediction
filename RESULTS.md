@@ -72,6 +72,10 @@ SHAP 상위 10개 중 **2개(Sensor 59, Sensor 33)만 ANOVA로도 유의미**했
 
 ![Sensor 59 vs 예측확률](spotfire/screenshots/sensor_vs_probability.png)
 
+**Sensor 59 Box Plot (양품 vs 불량)**: ANOVA로 가장 유의미했던 Sensor 59의 분포를 그룹별로 비교. 양품(파랑) 중앙값 0.44 vs 불량(빨강) 중앙값 11.56으로 두 그룹의 박스가 거의 겹치지 않을 만큼 뚜렷하게 구분된다.
+
+![Sensor 59 Box Plot](spotfire/screenshots/box_plot.png)
+
 원본 대시보드: [`spotfire/secom_analysis.dxp`](spotfire/secom_analysis.dxp) (TIBCO Spotfire 필요)
 
 ## 한계 및 향후 개선 방향
